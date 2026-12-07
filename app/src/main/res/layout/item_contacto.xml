@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardUseCompatPadding="true"
+    app:cardElevation="@dimen/_5sdp"
+    android:backgroundTint="@color/ColorBlanco">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/imagen_cadview"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:src="@drawable/ic_persona"
+            app:civ_border_width="@dimen/_2sdp"
+            app:civ_border_color="@color/ColorPrimario"
+            android:padding="@dimen/_8sdp"/>
+        <TextView
+            android:id="@+id/nombre_cardview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre del Contacto"
+            android:textColor="@color/ColorPrimario"
+            android:layout_toEndOf="@id/imagen_cadview"
+            android:layout_centerInParent="true"
+            android:textSize="@dimen/_16sdp"/>
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

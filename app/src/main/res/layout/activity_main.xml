@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="@color/white">
+    
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerview_contactos"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:listitem="@layout/item_contacto"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/_30sdp"
+        android:backgroundTint="@color/ColorSecundario"
+        android:contentDescription="Botón de añadir contacto "
+        android:src="@drawable/ic_anadir"
+        app:tint="@color/white"
+        android:elevation="@dimen/_2sdp"
+        app:pressedTranslationZ="@dimen/_10sdp"
+        android:id="@+id/anadirFAB"
+        />
+
+</RelativeLayout>

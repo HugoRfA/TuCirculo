@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".AnadirEditarContacto">
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_centerInParent="true"
+        android:padding="@dimen/_4sdp"
+     >
+        <!--icono de contacto-->
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/fotoCIV"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_60sdp"
+            android:src="@drawable/ic_persona"
+            android:layout_gravity="center"
+            app:civ_border_width="@dimen/_4sdp"
+            app:civ_border_color="@color/ColorSecundario"
+            android:layout_margin="@dimen/_12sdp"/>
+
+        <!--edittext para input del nombre-->
+        <EditText
+            android:id="@+id/nombreET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre"
+            android:textColorHint="@color/ColorSecundario"
+            android:background="@drawable/borde"
+            android:padding="@dimen/_10sdp"
+            android:layout_margin="@dimen/_12sdp"
+            android:inputType="textPersonName"
+            />
+        <!--edittext para input del telefono-->
+        <EditText
+            android:id="@+id/telefonoET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Número de teléfono"
+            android:textColorHint="@color/ColorSecundario"
+            android:background="@drawable/borde"
+            android:padding="@dimen/_10sdp"
+            android:layout_margin="@dimen/_12sdp"
+            android:inputType="phone"
+            android:drawableStart="@drawable/ic_telefono"
+            />
+        <!--edittext para input de notas de contacto-->
+        <EditText
+            android:id="@+id/notasET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Notas del contacto"
+            android:textColorHint="@color/ColorSecundario"
+            android:background="@drawable/borde"
+            android:padding="@dimen/_10sdp"
+            android:layout_margin="@dimen/_12sdp"
+            android:inputType="textLongMessage"
+            android:drawableStart="@drawable/ic_nota"
+            />
+        <!--edittext para input de notas de fecha de cumpleaños-->
+        <EditText
+            android:id="@+id/fechaET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cumpleaños"
+            android:textColorHint="@color/ColorSecundario"
+            android:background="@drawable/borde"
+            android:padding="@dimen/_10sdp"
+            android:layout_margin="@dimen/_12sdp"
+            android:inputType="none"
+            android:drawableStart="@drawable/ic_calendario"
+            android:clickable="true"
+            />
+
+    </LinearLayout>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/_30sdp"
+        android:backgroundTint="@color/ColorSecundario"
+        android:contentDescription="Botón de añadir contacto "
+        android:src="@drawable/ic_anadir"
+        app:tint="@color/white"
+        android:elevation="@dimen/_2sdp"
+        app:pressedTranslationZ="@dimen/_10sdp"
+        android:id="@+id/anadirFAB"
+        />
+
+</RelativeLayout>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ContactoDetalles">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/foto_imageview_detalles"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_100sdp"
+            android:src="@drawable/ic_persona"
+            android:scaleType="fitXY"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/nombre_textview_detalles"
+            tools:text="Prueba"
+            android:textSize="@dimen/_22sdp"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:textStyle="bold"
+            android:textColor="@color/ColorPrimario"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/notas_textview_detalles"
+            tools:text="Espacio para notas espacio para notas espacio para notas espacio para notas"
+            android:padding="@dimen/_10sdp"
+            android:textSize="@dimen/_14sdp"
+            android:textColor="@color/ColorExtra"/>
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_20sdp">
+
+            <TableRow>
+                <TextView
+                    android:text="Teléfono:"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorPrimario"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/telefono_textview_detalles"
+                    android:text="648885401"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorSecundario"
+                    android:textStyle="bold"
+                    android:padding="@dimen/_5sdp"/>
+
+            </TableRow>
+            <TableRow>
+                <TextView
+                    android:text="Cumpleaños:"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorPrimario"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/fecha_textview_detalles"
+                    android:text="648885401"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorSecundario"
+                    android:textStyle="bold"
+                    android:padding="@dimen/_5sdp"/>
+
+            </TableRow>
+            <TableRow>
+                <TextView
+                    android:text="Añadido:"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorPrimario"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/aniadido_textview_detalles"
+                    android:text="648885401"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorSecundario"
+                    android:textStyle="bold"
+                    android:padding="@dimen/_5sdp"/>
+
+            </TableRow>
+            <TableRow>
+                <TextView
+                    android:text="Editado:"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorPrimario"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/updateado_textview_detalles"
+                    android:text="648885401"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/ColorSecundario"
+                    android:textStyle="bold"
+                    android:padding="@dimen/_5sdp"/>
+
+            </TableRow>
+        </TableLayout>
+    </LinearLayout>
+
+</RelativeLayout>
