@@ -54,7 +54,7 @@ public class BaseDatosHelper extends SQLiteOpenHelper {
         return id;
     }
     //sacar los datos de la bd con sql
-    public ArrayList<ModeloContacto>getAllData(){
+    public ArrayList<ModeloContacto> obtenerTodosLosContactos(){
         ArrayList<ModeloContacto> arrayList= new ArrayList<>();
         //commando sql query
         String selectQuery="SELECT * FROM "+BaseDatos.NOMBRE_TABLA;

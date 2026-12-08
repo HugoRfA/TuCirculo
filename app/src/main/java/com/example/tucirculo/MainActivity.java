@@ -49,11 +49,11 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-        cargarDatos();
+        cargarContactos();
     }
 
-    private void cargarDatos() {
-        adapterContacto=new AdapterContacto(this,baseDatosHelper.getAllData());
+    private void cargarContactos() {
+        adapterContacto=new AdapterContacto(this,baseDatosHelper.obtenerTodosLosContactos());
         recyclerView.setAdapter(adapterContacto);
     }
 
@@ -61,6 +61,6 @@ public class MainActivity extends AppCompatActivity {
     public void onResume(){
 
         super.onResume();
-        cargarDatos();
+        cargarContactos();
     }
 }

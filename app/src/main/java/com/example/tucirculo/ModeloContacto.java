@@ -45,7 +45,7 @@ public class ModeloContacto {
         return telefono;
     }
 
-    public void setNumero(String telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
