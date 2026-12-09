@@ -5,104 +5,188 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".ContactoDetalles">
-    <LinearLayout
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <ImageView
-            android:id="@+id/foto_imageview_detalles"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_100sdp"
-            android:src="@drawable/ic_persona"
-            android:scaleType="fitXY"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/nombre_textview_detalles"
-            tools:text="Prueba"
-            android:textSize="@dimen/_22sdp"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginBottom="@dimen/_5sdp"
-            android:textStyle="bold"
-            android:textColor="@color/ColorPrimario"
-            />
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/notas_textview_detalles"
-            tools:text="Espacio para notas espacio para notas espacio para notas espacio para notas"
-            android:padding="@dimen/_10sdp"
-            android:textSize="@dimen/_14sdp"
-            android:textColor="@color/ColorExtra"/>
-        <TableLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/_20sdp">
+            android:orientation="vertical"
+            android:padding="@dimen/_15sdp">
 
-            <TableRow>
-                <TextView
-                    android:text="Teléfono:"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorPrimario"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:id="@+id/telefono_textview_detalles"
-                    android:text="648885401"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorSecundario"
-                    android:textStyle="bold"
-                    android:padding="@dimen/_5sdp"/>
+            <!--foto del contacto -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/foto_imageview_detalles"
+                android:layout_width="@dimen/_130sdp"
+                android:layout_height="@dimen/_130sdp"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:src="@drawable/ic_persona"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/CircularImage" />
 
-            </TableRow>
-            <TableRow>
-                <TextView
-                    android:text="Cumpleaños:"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorPrimario"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:id="@+id/fecha_textview_detalles"
-                    android:text="648885401"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorSecundario"
-                    android:textStyle="bold"
-                    android:padding="@dimen/_5sdp"/>
+            <!--nombre-->
+            <TextView
+                android:id="@+id/nombre_textview_detalles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:gravity="center"
+                android:textSize="@dimen/_22sdp"
+                android:textStyle="bold"
+                android:textColor="@color/ColorPrimario"
+                tools:text="Nombre del contacto" />
 
-            </TableRow>
-            <TableRow>
-                <TextView
-                    android:text="Añadido:"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorPrimario"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:id="@+id/aniadido_textview_detalles"
-                    android:text="648885401"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorSecundario"
-                    android:textStyle="bold"
-                    android:padding="@dimen/_5sdp"/>
+            <!--notas-->
+            <TextView
+                android:id="@+id/notas_textview_detalles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:padding="@dimen/_10sdp"
+                android:textSize="@dimen/_14sdp"
+                android:textColor="@color/ColorExtra"
+                tools:text="Espacio para notas del contacto." />
 
-            </TableRow>
-            <TableRow>
-                <TextView
-                    android:text="Editado:"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorPrimario"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:id="@+id/updateado_textview_detalles"
-                    android:text="648885401"
-                    android:textSize="@dimen/_14sdp"
-                    android:textColor="@color/ColorSecundario"
-                    android:textStyle="bold"
-                    android:padding="@dimen/_5sdp"/>
+            <!--tarjeta de info-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_15sdp"
+                android:background="@drawable/fondo_tarjeta"
+                android:elevation="@dimen/_3sdp">
 
-            </TableRow>
-        </TableLayout>
-    </LinearLayout>
+                <!--telefono-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_8sdp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Teléfono"
+                        android:textColor="@color/ColorPrimario"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <TextView
+                        android:id="@+id/telefono_textview_detalles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/_5sdp"
+                        android:textColor="@color/ColorSecundario"
+                        android:textSize="@dimen/_15sdp"
+                        tools:text="648885401" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!--cumpleaños-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_8sdp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cumpleaños"
+                        android:textColor="@color/ColorPrimario"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <TextView
+                        android:id="@+id/fecha_textview_detalles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/_5sdp"
+                        android:textColor="@color/ColorSecundario"
+                        android:textSize="@dimen/_15sdp"
+                        tools:text="12/05/2000" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!--fecha añadido-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_8sdp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Añadido"
+                        android:textColor="@color/ColorPrimario"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <TextView
+                        android:id="@+id/aniadido_textview_detalles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/_5sdp"
+                        android:textColor="@color/ColorSecundario"
+                        android:textSize="@dimen/_15sdp"
+                        tools:text="01/12/2026" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!--fecha editado-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_8sdp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Última modificación"
+                        android:textColor="@color/ColorPrimario"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <TextView
+                        android:id="@+id/updateado_textview_detalles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/_5sdp"
+                        android:textColor="@color/ColorSecundario"
+                        android:textSize="@dimen/_15sdp"
+                        tools:text="05/12/2026" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
 
 </RelativeLayout>

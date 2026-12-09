@@ -19,13 +19,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 
 public class AnadirEditarContacto extends AppCompatActivity {
 
+    private String id = null; //para comprobar si estamos editando o añadiendo
     private FloatingActionButton anadirFAB;
     private ImageView fotoCIV;
     private EditText nombreET;
@@ -75,6 +76,17 @@ public class AnadirEditarContacto extends AppCompatActivity {
         telefonoET=findViewById(R.id.telefonoET);
         notasET=findViewById(R.id.notasET);
         fechaET=findViewById(R.id.fechaET);
+
+        //si llega una id que no es null editamos
+        id = getIntent().getStringExtra("id");
+        if (id != null) {
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setTitle("Editar contacto");
+            }
+            cargarDatosParaEditar();
+        }
+
+
         //evento para guardar los datos cuando el usuario lo pulse
         anadirFAB.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -144,35 +156,55 @@ public class AnadirEditarContacto extends AppCompatActivity {
         dialogo.show();
     }
     private void guardarDatos(){
-        nombre=nombreET.getText().toString();
-        telefono=telefonoET.getText().toString();
-        notas=notasET.getText().toString();
-        //la foto se guarda como texto (null si no se eligió ninguna)
+        nombre = nombreET.getText().toString();
+        telefono = telefonoET.getText().toString();
+        notas = notasET.getText().toString();
         String foto = (fotoUri != null) ? fotoUri.toString() : null;
+        String tiempoActual = "" + System.currentTimeMillis();
 
-        //tiempo actual
-        String tiempoActual=""+System.currentTimeMillis();
-        //validación
-        if(!nombre.isEmpty()||!telefono.isEmpty()||!notas.isEmpty()||fecha!=0||foto!=null){
+        if (!nombre.isEmpty() || !telefono.isEmpty() || !notas.isEmpty() || fecha != 0 || foto != null) {
 
-            long id = baseDatosHelper.insertarBD(
+            if (id == null) {
+                //modo añadir
+                baseDatosHelper.insertarContacto(foto, "" + nombre, "" + telefono, "" + notas,
+                        "" + fecha, tiempoActual, tiempoActual);
+                Toast.makeText(getApplicationContext(), "Contacto guardado", Toast.LENGTH_SHORT).show();
+            } else {
+                //modo editar
+                baseDatosHelper.actualizarContacto(id, foto, "" + nombre, "" + telefono, "" + notas,
+                        "" + fecha, tiempoActual);
+                Toast.makeText(getApplicationContext(), "Contacto actualizado", Toast.LENGTH_SHORT).show();
+            }
+            Intent intent = new Intent(AnadirEditarContacto.this, MainActivity.class);
+            startActivity(intent);
+            finish(); //cierra esta pantalla y abre MainActivity
 
-                    foto,
-                    ""+nombre,
-                    ""+telefono,
-                    ""+notas,
-                    ""+fecha,
-                    ""+tiempoActual,
-                    ""+tiempoActual
+        } else {
+            Toast.makeText(getApplicationContext(), "Nada que guardar", Toast.LENGTH_SHORT).show();
+        }
+    }
 
-            );
-            Toast.makeText(getApplicationContext(),"Insertado: "+id,Toast.LENGTH_SHORT ).show();
+    //rellena con los datos actuales del contacto a partir de su id
+    private void cargarDatosParaEditar() {
+        ModeloContacto contacto = baseDatosHelper.getContactoPorId(id);
+        if (contacto == null) return;
 
+        nombreET.setText(contacto.getNombre());
+        telefonoET.setText(contacto.getTelefono());
+        notasET.setText(contacto.getNotas());
 
-        }else{
-            Toast.makeText(getApplicationContext(),"Nada que guardar",Toast.LENGTH_SHORT).show();
+        //cumpleaños guarda en long y muestra en formato dd/mm
+        fecha = Long.parseLong(contacto.getFecha());
+        if (fecha != 0) {
+            SimpleDateFormat formato = new SimpleDateFormat("dd/MM", Locale.getDefault());
+            fechaET.setText(formato.format(new Date(fecha)));
         }
 
-
+        //carga la foto igual que en el adapter
+        String imagen = contacto.getImagen();
+        if (imagen != null && !imagen.isEmpty() && !imagen.equals("null")) {
+            fotoUri = Uri.parse(imagen);
+            fotoCIV.setImageURI(fotoUri);
+        }
     }
 }

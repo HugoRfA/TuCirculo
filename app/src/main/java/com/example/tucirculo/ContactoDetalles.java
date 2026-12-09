@@ -20,6 +20,11 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
+
 public class ContactoDetalles extends AppCompatActivity {
     private TextView nombreTextView, telefonoTextView,notasTextView, fechaTextView, aniadidoTextView, actualizadoTextView;
     private ImageView fotoImageView;
@@ -108,6 +113,44 @@ public class ContactoDetalles extends AppCompatActivity {
 
         }
     }
+
+    //dibuja menu_detalles en la barra superior
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_detalles, menu);
+        return true;
+    }
+    //se ejecuta al pulsar una opción del menú
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int opcion = item.getItemId();
+        if (opcion == R.id.action_editar) {
+            // abre el formulario pasándole la id: así sabe que es para editar
+            Intent intent = new Intent(this, AnadirEditarContacto.class);
+            intent.putExtra("id", id);
+            startActivity(intent);
+            return true;
+        } else if (opcion == R.id.action_eliminar) {
+            confirmarEliminar();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    //aviso antes de eliminar un contacto
+    private void confirmarEliminar() {
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar contacto")
+                .setMessage("¿Seguro que quieres eliminar este contacto?")
+                .setPositiveButton("Eliminar", (dialog, which) -> {
+                    baseDatosHelper.eliminarContacto(id);
+                    Toast.makeText(this, "Contacto eliminado", Toast.LENGTH_SHORT).show();
+                    finish(); // vuelve a la lista
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+
     //metodo para volver hacia atras y cerrar la activity
     @Override
     public boolean onSupportNavigateUp() {

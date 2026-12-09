@@ -46,4 +46,6 @@ dependencies {
     //elementos escalables en pantallas
     implementation("com.intuit.sdp:sdp-android:1.0.6")
     implementation("com.intuit.ssp:ssp-android:1.0.6")
+    //tareas programadas
+    implementation("androidx.work:work-runtime:2.10.0")
 }
